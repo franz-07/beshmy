@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BESHMY</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">B</div>
+          <div>
+            <h1>BESHMY!</h1>
+            <p>SHUMY privati tra amici</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="enableNotifications">Attiva notifiche</button>
+          <button id="forceShumy">Scatta SHUMY ora</button>
+        </div>
+
+        <form class="panel" id="cloudConfigForm">
+          <h2>Cloud online</h2>
+          <label>
+            Supabase URL
+            <input id="supabaseUrl" placeholder="https://xxxxx.supabase.co" />
+          </label>
+          <label>
+            Supabase anon key
+            <input id="supabaseKey" placeholder="eyJhbGciOi..." />
+          </label>
+          <button type="submit">Salva cloud</button>
+          <p class="hint" id="cloudStatus"></p>
+        </form>
+
+        <form class="panel" id="createGroupForm">
+          <h2>Crea gruppo</h2>
+          <label>
+            Nome gruppo
+            <input required id="newGroupName" maxlength="28" placeholder="Tipo: Classe 5B" />
+          </label>
+          <label>
+            Il tuo nome
+            <input required id="creatorName" maxlength="22" placeholder="Come ti vedono gli amici" />
+          </label>
+          <button class="primary" type="submit">Crea codice</button>
+        </form>
+
+        <form class="panel" id="joinGroupForm">
+          <h2>Join con codice</h2>
+          <label>
+            Codice gruppo
+            <input required id="joinCode" maxlength="8" placeholder="BESH123" />
+          </label>
+          <label>
+            Il tuo nome
+            <input required id="joinName" maxlength="22" placeholder="Nome nel gruppo" />
+          </label>
+          <button type="submit">Entra</button>
+        </form>
+      </section>
+
+      <section class="main-view">
+        <nav class="topbar">
+          <div>
+            <p class="eyebrow">I tuoi gruppi</p>
+            <h2 id="currentTitle">Home</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="goHome" class="ghost">Home gruppi</button>
+            <button id="copyCode" class="ghost" disabled>Copia codice</button>
+          </div>
+        </nav>
+
+        <div class="home-view" id="homeView">
+          <div class="empty-state" id="emptyState">
+            <h2>Nessun gruppo ancora</h2>
+            <p>Crea un gruppo o entra con un codice. Ogni gruppo ha 2 SHUMY random al giorno, ma gli orari restano segreti.</p>
+          </div>
+          <div class="group-list" id="groupList"></div>
+        </div>
+
+        <div class="group-view hidden" id="groupView">
+          <header class="group-header">
+            <div>
+              <p class="eyebrow" id="groupCodeLabel"></p>
+              <h2 id="groupName"></h2>
+            </div>
+            <div class="status-pill" id="windowStatus"></div>
+          </header>
+
+          <section class="shumy-strip">
+            <div>
+              <span>Oggi</span>
+              <strong id="dailyCount"></strong>
+            </div>
+            <div>
+              <span>Stato</span>
+              <strong id="secretSchedule"></strong>
+            </div>
+          </section>
+
+          <section class="camera-panel" id="cameraPanel">
+            <div class="camera-grid">
+              <div class="camera-card">
+                <video id="frontVideo" autoplay playsinline muted></video>
+                <canvas id="frontCanvas"></canvas>
+                <span>Front</span>
+              </div>
+              <div class="camera-card">
+                <video id="backVideo" autoplay playsinline muted></video>
+                <canvas id="backCanvas"></canvas>
+                <span>Back</span>
+              </div>
+            </div>
+            <div class="capture-actions">
+              <button class="primary" id="startCamera">Apri camera</button>
+              <button id="capturePost">Pubblica doppia foto</button>
+            </div>
+          </section>
+
+          <section class="feed" id="feed"></section>
+        </div>
+      </section>
+    </main>
+
+    <template id="groupCardTemplate">
+      <article class="group-card">
+        <div>
+          <h3></h3>
+          <p></p>
+        </div>
+        <button>Apri</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
